@@ -1,0 +1,31 @@
+{% extends "incentives/base.html" %}
+
+{% block title %}Bonus Upload{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+
+    <h2>Bonus Upload</h2>
+
+    {% for message in messages %}
+        <div class="msg">{{ message }}</div>
+    {% endfor %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <p><b>Upload Format:</b> Month, Employee Code, Name of Employee, Amount</p>
+
+        <input type="file" name="excel_file" accept=".xlsx,.xls" required>
+
+        <br><br>
+
+        <button class="btn" type="submit">Upload Bonus Data</button>
+
+        <a class="btn btn-gray" href="/bonus/list/">View Bonus Data</a>
+    </form>
+
+</div>
+
+{% endblock %}

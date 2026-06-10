@@ -1,0 +1,254 @@
+{% extends "incentives/base.html" %}
+
+{% block content %}
+
+<h2>Employee Incentive Ledger</h2>
+
+<style>
+    .employee-card{
+        background:#eaf4ff;
+        padding:12px 18px;
+        border-left:5px solid #1f4e79;
+        border-radius:8px;
+        margin-bottom:18px;
+        font-size:20px;
+        font-weight:600;
+        color:#1f2937;
+    }
+
+    .ledger-card{
+        background:#fff;
+        border-radius:14px;
+        padding:18px;
+        box-shadow:0 6px 18px rgba(0,0,0,0.08);
+        margin-top:18px;
+    }
+
+    .ledger-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    background:white;
+    }
+
+    .ledger-table th{
+        background:#1f4e79;
+        color:white;
+        padding:9px 10px;
+        border:1px solid #d1d5db;
+        text-align:center;
+        white-space:nowrap;
+    }
+
+    .ledger-table td{
+        padding:8px 10px;
+        border:1px solid #d1d5db;
+        text-align:center;
+        white-space:nowrap;
+        color:#111827;
+    }
+
+    .ledger-table .label-cell{
+        background:#f3f4f6;
+        color:#111827;
+        font-weight:700;
+        text-align:left;
+    }
+
+    .ledger-table .due-cell{
+        background:#eef6ff;
+        font-weight:600;
+    }
+
+    .ledger-table .payment-cell{
+        background:#f8fafc;
+        line-height:1.5;
+    }
+
+    .ledger-table .pending-payment{
+        background:#fff7ed;
+        color:#b45309;
+        font-weight:700;
+    }
+
+    .ledger-table .pending-due{
+        background:#ecfdf5;
+        color:#047857;
+        font-weight:700;
+    }
+
+    .ledger-table .remarks-cell{
+        font-weight:700;
+    }
+
+    .ledger-table .total-row th,
+    .ledger-table .total-row td{
+        background:#1f4e79;
+        color:white;
+        font-weight:700;
+    }
+
+    .table-scroll{
+        overflow-x:auto;
+        max-width:100%;
+    }
+</style>
+
+<form method="get" class="filter-row">
+
+    <label><b>Employee Code / Name:</b></label>
+    <input type="text" name="search" placeholder="Employee Code / Employee Name" value="{{ search }}" required>
+
+    <label><b>As On:</b></label>
+    <input type="month" name="as_on" value="{{ as_on_month }}">
+
+    <label><b>Report Type:</b></label>
+    <select name="report_type">
+        <option value="summary" {% if report_type == "summary" %}selected{% endif %}>Summary</option>
+        <option value="detail" {% if report_type == "detail" %}selected{% endif %}>Detail</option>
+    </select>
+
+    <button type="submit" class="btn btn-green">Search</button>
+
+    <a href="{% url 'employee_incentive_ledger' %}" class="btn btn-gray">Clear</a>
+
+    {% if employee_code %}
+    <a class="btn"
+       href="{% url 'employee_incentive_ledger_excel' %}?search={{ search }}&as_on={{ as_on_month }}&report_type={{ report_type }}">
+        Export Excel
+    </a>
+    {% endif %}
+
+</form>
+
+{% if employee_code %}
+
+<div class="employee-card">
+    Employee ID: {{ employee_code }}
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    Employee Name: {{ employee_name }}
+</div>
+
+{% if report_type == "summary" %}
+
+<div class="ledger-card">
+    <div class="table-scroll">
+        <table class="ledger-table">
+            <thead>
+                <tr>
+                    <th>Due Details</th>
+                    <th>Due Amount</th>
+                    <th>Payment Details</th>
+                    <th>Total Payment</th>
+                    <th>Pending Payment</th>
+                    <th>Pending Due</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in summary_rows %}
+                <tr>
+                    <td class="label-cell">{{ row.due_month }}</td>
+                    <td class="due-cell">{{ row.due_amount }}</td>
+
+                    <td class="payment-cell">
+                        {% for p in row.payment_details %}
+                            {{ p.payment_date|date:"d-m-Y" }} ({{ p.payment_month }}) : ₹{{ p.amount }}
+                            {% if not forloop.last %}<br>{% endif %}
+                        {% empty %}
+                            -
+                        {% endfor %}
+                    </td>
+
+                    <td>{{ row.total_payment }}</td>
+                    <td class="pending-payment">{{ row.pending_payment }}</td>
+                    <td class="pending-due">{{ row.pending_due }}</td>
+                    <td class="remarks-cell">{{ row.remarks }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">No data found.</td>
+                </tr>
+                {% endfor %}
+
+                <tr class="total-row">
+                    <th>Total</th>
+                    <td>{{ totals.total_due }}</td>
+                    <td></td>
+                    <td>{{ totals.total_payment }}</td>
+                    <td>{{ totals.pending_payment }}</td>
+                    <td>{{ totals.pending_due }}</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endif %}
+
+{% if report_type == "detail" %}
+
+<div class="ledger-card">
+    <div class="table-scroll">
+        <table class="ledger-table">
+            <thead>
+                <tr>
+                    <th>Due Month</th>
+                    <th>Incentive Type</th>
+                    <th>Due Amount</th>
+                    <th>Payment Details</th>
+                    <th>Total Payment</th>
+                    <th>Pending Payment</th>
+                    <th>Pending Due</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in detail_rows %}
+                <tr>
+                    <td class="label-cell">{{ row.due_month }}</td>
+                    <td>{{ row.component }}</td>
+                    <td class="due-cell">{{ row.due_amount }}</td>
+
+                    <td class="payment-cell">
+                        {% for p in row.payment_details %}
+                            {{ p.payment_date|date:"d-m-Y" }} ({{ p.payment_month }}) : ₹{{ p.amount }}
+                            {% if not forloop.last %}<br>{% endif %}
+                        {% empty %}
+                            -
+                        {% endfor %}
+                    </td>
+
+                    <td>{{ row.total_payment }}</td>
+                    <td class="pending-payment">{{ row.pending_payment }}</td>
+                    <td class="pending-due">{{ row.pending_due }}</td>
+                    <td class="remarks-cell">{{ row.remarks }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8">No data found.</td>
+                </tr>
+                {% endfor %}
+
+                <tr class="total-row">
+                    <th colspan="2">Total</th>
+                    <td>{{ detail_totals.total_due }}</td>
+                    <td></td>
+                    <td>{{ detail_totals.total_payment }}</td>
+                    <td>{{ detail_totals.pending_payment }}</td>
+                    <td>{{ detail_totals.pending_due }}</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endif %}
+
+{% endif %}
+
+{% endblock %}

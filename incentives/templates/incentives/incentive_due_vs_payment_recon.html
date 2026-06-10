@@ -1,0 +1,162 @@
+{% extends "incentives/base.html" %}
+
+{% block title %}Incentive Due vs Payment Reconciliation{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+
+    <h2>Incentive Due vs Payment Reconciliation</h2>
+
+    <form method="get" class="filter-row">
+
+        <label><b>Month:</b></label>
+        <input type="month" name="month" value="{{ selected_month }}">
+
+        <label><b>As On:</b></label>
+        <input type="month" name="as_on" value="{{ as_on_month }}">
+
+        <label><b>Report Type:</b></label>
+        <select name="report_type">
+            <option value="summary" {% if report_type == "summary" %}selected{% endif %}>Summary</option>
+            <option value="detail" {% if report_type == "detail" %}selected{% endif %}>Detail</option>
+        </select>
+
+        <button class="btn btn-green" type="submit">Generate Report</button>
+
+        <a class="btn btn-gray" href="/recon/incentive-due-vs-payment/">Clear</a>
+    <a class="btn"
+   href="/recon/incentive-due-vs-payment/excel/?month={{ selected_month }}&as_on={{ as_on_month }}&report_type={{ report_type }}">
+    Export Excel
+</a>
+    </form>
+
+    <div style="overflow-x:auto;">
+
+        {% if report_type == "summary" %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Employee Code</th>
+                    <th>Name of Employee</th>
+                    <th>Total Incentive Due</th>
+                    <th>Total Incentive Payment</th>
+                    <th>Pending Due</th>
+                    <th>Pending Payment</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in recon_data %}
+                <tr>
+                    <td>{{ row.month }}</td>
+                    <td>{{ row.employee_code }}</td>
+                    <td>{{ row.employee_name }}</td>
+                    <td>{{ row.total_due }}</td>
+                    <td>{{ row.total_payment }}</td>
+                    <td style="color:#dc2626;"><b>{{ row.total_pending_due }}</b></td>
+                    <td style="color:#059669;"><b>{{ row.total_pending_payment }}</b></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">No data available. Please select Month or As On.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Employee Code</th>
+                    <th>Name of Employee</th>
+
+                    <th>Due Fuel</th>
+                    <th>Paid Fuel</th>
+                    <th>Fuel Pending Due</th>
+                    <th>Fuel Pending Payment</th>
+
+                    <th>Due Incentive</th>
+                    <th>Paid Incentive</th>
+                    <th>Incentive Pending Due</th>
+                    <th>Incentive Pending Payment</th>
+
+                    <th>Due Weekly</th>
+                    <th>Paid Weekly</th>
+                    <th>Weekly Pending Due</th>
+                    <th>Weekly Pending Payment</th>
+
+                    <th>Due CPP</th>
+                    <th>Paid CPP</th>
+                    <th>CPP Pending Due</th>
+                    <th>CPP Pending Payment</th>
+
+                    <th>Due Arrear Free</th>
+                    <th>Paid Arrear Free</th>
+                    <th>Arrear Free Pending Due</th>
+                    <th>Arrear Free Pending Payment</th>
+
+                    <th>Total Due</th>
+                    <th>Total Payment</th>
+                    <th>Total Pending Due</th>
+                    <th>Total Pending Payment</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in recon_data %}
+                <tr>
+                    <td>{{ row.month }}</td>
+                    <td>{{ row.employee_code }}</td>
+                    <td>{{ row.employee_name }}</td>
+
+                    <td>{{ row.due_fuel }}</td>
+                    <td>{{ row.paid_fuel }}</td>
+                    <td style="color:#dc2626;"><b>{{ row.fuel_pending_due }}</b></td>
+                    <td style="color:#059669;"><b>{{ row.fuel_pending_payment }}</b></td>
+
+                    <td>{{ row.due_incentive }}</td>
+                    <td>{{ row.paid_incentive }}</td>
+                    <td style="color:#dc2626;"><b>{{ row.incentive_pending_due }}</b></td>
+                    <td style="color:#059669;"><b>{{ row.incentive_pending_payment }}</b></td>
+
+                    <td>{{ row.due_weekly }}</td>
+                    <td>{{ row.paid_weekly }}</td>
+                    <td style="color:#dc2626;"><b>{{ row.weekly_pending_due }}</b></td>
+                    <td style="color:#059669;"><b>{{ row.weekly_pending_payment }}</b></td>
+
+                    <td>{{ row.due_cpp }}</td>
+                    <td>{{ row.paid_cpp }}</td>
+                    <td style="color:#dc2626;"><b>{{ row.cpp_pending_due }}</b></td>
+                    <td style="color:#059669;"><b>{{ row.cpp_pending_payment }}</b></td>
+
+                    <td>{{ row.due_arrear_free }}</td>
+                    <td>{{ row.paid_arrear_free }}</td>
+                    <td style="color:#dc2626;"><b>{{ row.arrear_pending_due }}</b></td>
+                    <td style="color:#059669;"><b>{{ row.arrear_pending_payment }}</b></td>
+
+                    <td><b>{{ row.total_due }}</b></td>
+                    <td><b>{{ row.total_payment }}</b></td>
+                    <td style="color:#dc2626;"><b>{{ row.total_pending_due }}</b></td>
+                    <td style="color:#059669;"><b>{{ row.total_pending_payment }}</b></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="27">No data available. Please select Month or As On.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

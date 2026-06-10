@@ -1,0 +1,33 @@
+{% extends "incentives/base.html" %}
+
+{% block title %}Incentive Payment Upload{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+
+    <h2>Incentive Payment Upload</h2>
+
+    {% for message in messages %}
+        <div class="msg">{{ message }}</div>
+    {% endfor %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <p><b>Upload Format:</b> Due Month, Payment Date, Employee Code, Name of Employee, Fuel, Incentive, Weekly, CPP, Arrear Free</p>
+        <p><b>Date Format:</b> Due Month = YYYY-MM, Payment Date = DD-MM-YYYY</p>
+        <p><b>Note:</b> Multiple payment uploads for same employee and month will be consolidated, not replaced.</p>
+
+        <input type="file" name="excel_file" accept=".xlsx,.xls" required>
+
+        <br><br>
+
+        <button class="btn" type="submit">Upload Incentive Payment</button>
+
+        <a class="btn btn-gray" href="/incentive-payment/list/">View Incentive Payment</a>
+    </form>
+
+</div>
+
+{% endblock %}

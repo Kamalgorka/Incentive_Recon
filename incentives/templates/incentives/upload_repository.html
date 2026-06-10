@@ -1,0 +1,68 @@
+{% extends "incentives/base.html" %}
+
+{% block title %}Upload Repository{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+
+    <h2>Upload Repository</h2>
+
+    <form method="get" class="filter-row">
+        <label><b>Year:</b></label>
+        <input type="text" name="year" value="{{ selected_year }}" placeholder="2026">
+
+        <label><b>Month:</b></label>
+        <input type="month" name="month" value="{{ selected_month }}">
+
+        <label><b>Type:</b></label>
+        <select name="upload_type">
+            <option value="">All</option>
+            <option value="BONUS" {% if selected_type == "BONUS" %}selected{% endif %}>Bonus</option>
+            <option value="INCENTIVE_DUE" {% if selected_type == "INCENTIVE_DUE" %}selected{% endif %}>Incentive Due</option>
+            <option value="INCENTIVE_PAYMENT" {% if selected_type == "INCENTIVE_PAYMENT" %}selected{% endif %}>Incentive Payment</option>
+        </select>
+
+        <button class="btn btn-green" type="submit">Search</button>
+        <a class="btn btn-gray" href="/upload-repository/">Clear</a>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Month</th>
+                <th>Upload Type</th>
+                <th>File Name</th>
+                <th>Total Records</th>
+                <th>Uploaded At</th>
+                <th>Download</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row.upload_year }}</td>
+                <td>{{ row.upload_month }}</td>
+                <td>{{ row.get_upload_type_display }}</td>
+                <td>{{ row.file_name }}</td>
+                <td>{{ row.total_records }}</td>
+                <td>{{ row.uploaded_at }}</td>
+                <td>
+                    <a class="btn" href="{% url 'download_repository_file' row.id %}">
+                        Download
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No Upload Repository Data Available</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

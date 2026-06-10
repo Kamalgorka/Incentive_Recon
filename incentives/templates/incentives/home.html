@@ -1,0 +1,82 @@
+{% extends "incentives/base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2 style="font-size:40px; margin-bottom:10px;">
+        Dashboard
+    </h2>
+
+    <p style="color:#6b7280; font-size:16px; margin-bottom:35px;">
+        Monthly Incentive & Employee Payable Reconciliation Management System
+    </p>
+
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(2, 1fr);
+        gap:24px;
+    ">
+
+        <!-- Upload Section -->
+
+        <div class="card">
+
+            <h2>Upload Data</h2>
+
+            <p style="color:#6b7280; line-height:1.7;">
+                Upload monthly incentive data and payment files from single upload section.
+            </p>
+
+            <div style="margin-top:18px;">
+
+                <a class="btn" href="/monthly-incentive/upload/">
+                    Monthly Incentive Upload
+                </a>
+
+                <a class="btn"
+                   href="/payment/upload/"
+                   style="margin-left:10px;">
+                    Payment Upload
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Reports Section -->
+
+        <div class="card">
+
+            <h2>Reconciliation Reports</h2>
+
+            <p style="color:#6b7280; line-height:1.7;">
+                Generate employee-wise reconciliation reports and consolidated reports.
+            </p>
+
+            <div style="margin-top:18px;">
+
+                <a class="btn"
+                   href="/recon/bonus-vs-payment/">
+                    Bonus vs Payment
+                </a>
+
+                <a class="btn"
+                   href="/recon/consolidated-bonus/"
+                   style="margin-left:10px;">
+                    Consolidated Recon
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

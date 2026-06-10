@@ -1,0 +1,58 @@
+{% extends "incentives/base.html" %}
+
+{% block title %}Incentive Payment Data{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+
+    <h2>Incentive Payment Data</h2>
+
+    <form method="get" class="filter-row">
+        <label><b>Month:</b></label>
+        <input type="month" name="month" value="{{ selected_month }}">
+        <button class="btn btn-green" type="submit">Search</button>
+        <a class="btn btn-gray" href="/incentive-payment/list/">Clear</a>
+        <a class="btn" href="/incentive-payment/upload/">Upload New</a>
+    </form>
+
+   <table>
+    <thead>
+        <tr>
+            <th>Due Month</th>
+            <th>Payment Month</th>
+            <th>Employee Code</th>
+            <th>Name of Employee</th>
+            <th>Fuel</th>
+            <th>Incentive</th>
+            <th>Weekly</th>
+            <th>CPP</th>
+            <th>Arrear Free</th>
+            <th>Total Payment</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.due_month }}</td>
+            <td>{{ row.payment_month }}</td>
+            <td>{{ row.employee_code }}</td>
+            <td>{{ row.employee_name }}</td>
+            <td>{{ row.fuel }}</td>
+            <td>{{ row.incentive }}</td>
+            <td>{{ row.weekly }}</td>
+            <td>{{ row.cpp }}</td>
+            <td>{{ row.arrear_free }}</td>
+            <td><b>{{ row.total_payment }}</b></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="10">No Incentive Payment Data Available</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</div>
+
+{% endblock %}

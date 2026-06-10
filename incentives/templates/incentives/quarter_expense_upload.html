@@ -1,0 +1,79 @@
+{% extends "incentives/base.html" %}
+
+{% block content %}
+
+<div class="panel">
+    <h2>Quarter Expense Booking Upload</h2>
+
+    {% for message in messages %}
+        <div class="msg">{{ message }}</div>
+    {% endfor %}
+
+    <form method="post" enctype="multipart/form-data" class="filter-row">
+        {% csrf_token %}
+
+        <input type="file" name="excel_file" accept=".xlsx,.xls" required>
+
+        <button type="submit" class="btn btn-green">Upload</button>
+    </form>
+
+    <h3>Required Excel Format</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Financial Year</th>
+                <th>Quarter</th>
+                <th>Employee Code</th>
+                <th>Name of Employee</th>
+                <th>Exp. Booked</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>2026-27</td>
+                <td>Q3</td>
+                <td>122</td>
+                <td>Udhay</td>
+                <td>800</td>
+                <td>Q3 Expense Adjustment</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Uploaded Data</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Financial Year</th>
+                <th>Quarter</th>
+                <th>Employee Code</th>
+                <th>Employee Name</th>
+                <th>Exp. Booked</th>
+                <th>Remarks</th>
+                <th>Uploaded At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row.financial_year }}</td>
+                <td>{{ row.quarter }}</td>
+                <td>{{ row.employee_code }}</td>
+                <td>{{ row.employee_name }}</td>
+                <td>{{ row.exp_booked }}</td>
+                <td>{{ row.remarks }}</td>
+                <td>{{ row.uploaded_at }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No expense booking uploaded yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
