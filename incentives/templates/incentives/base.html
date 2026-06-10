@@ -47,42 +47,46 @@
         </div>
 
         <div class="section-title">Dashboard</div>
-        <a class="menu-link" href="/">Dashboard</a>
+        <a class="menu-link" href="/incentive/">Dashboard</a>
 
         <div class="section-title">Upload Data</div>
 
-        <a class="menu-link" href="/bonus/list/">
+        <a class="menu-link" href="/incentive/bonus/list/">
             Bonus <span class="plus">+</span>
         </a>
-        <a class="menu-link" href="{% url 'quarter_expense_upload' %}">
+
+        <a class="menu-link" href="/incentive/quarter-expense/upload/">
             Quarter Expense Booking
         </a>
+
         <a class="menu-link" href="javascript:void(0);" onclick="toggleMenu('incentiveMenu')">
             Incentive <span class="plus">+</span>
         </a>
 
         <div id="incentiveMenu" class="submenu">
-            <a class="menu-link" href="/incentive-due/list/">Incentive Due</a>
-            <a class="menu-link" href="/incentive-payment/list/">Incentive Payment</a>
+            <a class="menu-link" href="/incentive/incentive-due/list/">Incentive Due</a>
+            <a class="menu-link" href="/incentive/incentive-payment/list/">Incentive Payment</a>
         </div>
-        <a class="menu-link" href="/quarter-expense/upload/">
-    Quarter Expense Booking
-</a>
-        <a class="menu-link" href="/upload-repository/">
+
+        <a class="menu-link" href="/incentive/quarter-expense/upload/">
+            Quarter Expense Booking
+        </a>
+
+        <a class="menu-link" href="/incentive/upload-repository/">
             Upload Repository
         </a>
 
         <div class="section-title">Reconciliation Reports</div>
 
-        <a class="menu-link" href="/recon/bonus-vs-payment/">
+        <a class="menu-link" href="/incentive/recon/bonus-vs-payment/">
             Bonus vs Payment
         </a>
 
-
-        <a class="menu-link" href="/recon/incentive-due-vs-payment/">
+        <a class="menu-link" href="/incentive/recon/incentive-due-vs-payment/">
             Incentive Due vs Payment
         </a>
-        <a class="menu-link" href="{% url 'employee_incentive_ledger' %}">
+
+        <a class="menu-link" href="/incentive/recon/employee-incentive-ledger/">
             Employee Incentive Ledger
         </a>
     </div>
